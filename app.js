@@ -18,6 +18,23 @@ function preference(key, value) {
   }
 }
 
+function updateAppearance() {
+  const classes = document.documentElement.classList;
+  const label = classes.contains('light') ? 'Switch to dark mode' : 'Switch to light mode';
+  $('#light').title = label;
+  $('#light').setAttribute('aria-label', label);
+  $('#christmas').setAttribute('aria-pressed', String(classes.contains('christmas')));
+  $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+}
+
+for (const key of ['light', 'christmas']) {
+  $('#' + key).addEventListener('click', () => {
+    preference(key, String(document.documentElement.classList.toggle(key)));
+    updateAppearance();
+  });
+}
+updateAppearance();
+
 function notify(message) {
   const toast = $('#toast');
   toast.textContent = message;

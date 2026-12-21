@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0e16">
+  <script>
+    // Restore the palette before the first paint, even on a slow connection.
+    try {
+      for (const key of ['light', 'christmas']) {
+        if (localStorage.getItem('sill.' + key) === 'true') document.documentElement.classList.add(key);
+      }
+    } catch { /* Storage is optional. */ }
+  </script>
   <title>Silly Levels List (SILL) — MichiHax</title>
   <meta name="description" content="Explore MichiHax’s impossible Geometry Dash levels, ranked from hardest to easiest. Watch the showcases, copy IDs, or download the level files.">
   <meta property="og:title" content="Silly Levels List (SILL)">
@@ -14,11 +22,21 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.3"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M21 13A9.1 9.1 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 24 24">
+      <path d="M12 2 6 9h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3ZM12 19v3"/>
+    </symbol>
     <symbol id="share" viewBox="0 0 24 24">
       <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
       <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>
@@ -57,12 +75,21 @@
   </svg>
   <header id="top" class="container">
     <a class="brand" href="./" aria-label="SILL home">
-      <img src="assets/mark.svg" alt="" width="38" height="30">
+      <svg viewBox="0 0 42 32" aria-hidden="true">
+        <path d="M0 30 11 2h8L8 30Zm11.5 0 11-28h8l-11 28ZM23 30 34 2h8L31 30Z"/>
+      </svg>
       <span>SILL</span>
     </a>
     <div class="actions">
-      <button id="motion" role="switch" aria-checked="false" aria-label="Animated previews">
-        Previews <span class="switch"></span>
+      <button id="motion" role="switch" aria-checked="false" aria-label="Animated previews" title="Animated previews">
+        <span>Previews</span><svg aria-hidden="true"><use href="#play"/></svg><span class="switch"></span>
+      </button>
+      <button id="light" class="control" aria-label="Switch to light mode">
+        <svg aria-hidden="true"><use href="#sun"/></svg>
+        <svg aria-hidden="true"><use href="#moon"/></svg>
+      </button>
+      <button id="christmas" class="control" aria-pressed="false" title="Christmas theme" aria-label="Christmas theme">
+        <svg aria-hidden="true"><use href="#tree"/></svg><span>Christmas</span>
       </button>
       <button id="share-list" class="control" aria-label="Share list">
         <svg aria-hidden="true"><use href="#share"/></svg><span>Share list</span>

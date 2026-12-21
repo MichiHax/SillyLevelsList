@@ -11,21 +11,65 @@
 }
 :root {
   color-scheme: dark;
-  --lime: #c1ff50;
+  --background: #0e0e16;
+  --accent: #c1ff50;
+  --on-accent: #161621;
+  --highlight: #c1ff50;
   --text: #f7f6fc;
   --secondary: #b7b6c8;
   --subtle: #9796ac;
   --border: #31313f;
   --surface: #191923;
   --panel: #15151f;
+  --selected: #31313c;
+  --download: #e0d7ff;
   --display: Archivo, "Arial Black", sans-serif;
+}
+:root.light {
+  color-scheme: light;
+  --background: #f5f5fb;
+  --accent: #6034c5;
+  --on-accent: #fff;
+  --text: #191629;
+  --secondary: #504e65;
+  --subtle: #65637a;
+  --border: #deddeb;
+  --surface: #fff;
+  --panel: #fff;
+  --selected: #ede7ff;
+  --download: #5836ad;
+}
+:root.christmas {
+  --background: #081915;
+  --accent: #ffda7e;
+  --highlight: #ffdf86;
+  --text: #fffaf0;
+  --secondary: #c6dbd2;
+  --subtle: #a0bbb1;
+  --border: #304c44;
+  --surface: #122a24;
+  --panel: #10251f;
+  --selected: #29463c;
+  --download: #ffe4a3;
+}
+:root.light.christmas {
+  --background: #f9f6ef;
+  --accent: #ac1c3c;
+  --text: #112e25;
+  --secondary: #3f574f;
+  --subtle: #586860;
+  --border: #deded1;
+  --surface: #fffefa;
+  --panel: #fffefa;
+  --selected: #fbe4e6;
+  --download: #096348;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body {
   margin: 0;
   min-height: 100vh;
-  background: #0e0e16;
+  background: var(--background);
   color: var(--text);
   font: 500 16px/1.4 Outfit, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -45,7 +89,7 @@ button, a, .control, .actions, .tools, .eyebrow, .details, .tps, header, footer 
 }
 button, a, .control, .eyebrow { gap: 9px }
 :focus-visible, .control:has(input:focus-visible, select:focus-visible) {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
@@ -55,17 +99,19 @@ h1, h2, p, ol { margin: 0; padding: 0 }
 header, footer, .details { justify-content: space-between }
 header { height: 80px }
 .brand { gap: 8px }
-.brand img { height: auto }
+.brand svg { width: 38px; height: auto; fill: var(--accent); stroke: none }
 .brand span, h1, .rank { font: 400 1em/1 var(--display); letter-spacing: -.05em; transform: skew(-9deg) }
 .brand span { font-size: 32px; letter-spacing: -.025em }
-.actions { gap: 24px }
-#motion { height: 42px; gap: 12px; color: #d7d6e5; font-size: 15px }
+.actions { gap: 10px }
+#motion { height: 42px; gap: 12px; margin-right: 12px; font-size: 15px }
+#motion svg, #light svg:last-child, .light #light svg:first-child { display: none }
+.light #light svg:last-child { display: block }
 .switch {
   width: 39px;
   height: 22px;
   padding: 4px;
   border-radius: 20px;
-  background: #525268;
+  background: #656578;
   transition: background .2s;
 }
 .switch::after {
@@ -74,11 +120,11 @@ header { height: 80px }
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--text);
+  background: #fff;
   transition: transform .2s;
 }
-[aria-checked="true"] .switch { background: var(--lime) }
-[aria-checked="true"] .switch::after { transform: translateX(17px); background: #17171e }
+[aria-checked="true"] .switch { background: var(--accent) }
+[aria-checked="true"] .switch::after { transform: translateX(17px); background: var(--on-accent) }
 .control {
   height: 46px;
   padding: 0 16px;
@@ -88,9 +134,14 @@ header { height: 80px }
   font-size: 15px;
   transition: background .18s, border-color .18s;
 }
-#share-list { height: 40px; background: var(--surface); font-weight: 550; border-radius: 11px }
+.actions .control { height: 40px; justify-content: center; background: var(--surface); font-weight: 550; border-radius: 11px }
+#light { width: 40px; padding: 0 }
+#christmas { gap: 7px; padding-inline: 13px 15px }
+#christmas svg { width: 18px }
+#christmas[aria-pressed=true] { color: #fff; background: #af1b39; border-color: #db405a }
+#christmas[aria-pressed=true]:hover { background: #97112f }
 #share-list svg { width: 17px; height: 17px }
-.control:not(.view):hover, #share-list:hover { border-color: #59586b; background: #1c1c28 }
+.control:not(.view):hover { border-color: var(--subtle); background: var(--selected) }
 
 /* Masthead */
 .banner {
@@ -131,7 +182,7 @@ header { height: 80px }
   inset: 0;
   background: linear-gradient(to top, #2712593d, transparent 75%);
 }
-.eyebrow { font-size: max(11px, 1.12cqw); letter-spacing: .16em; font-weight: 750; color: var(--lime); text-transform: uppercase }
+.eyebrow { font-size: max(11px, 1.12cqw); letter-spacing: .16em; font-weight: 750; color: var(--highlight); text-transform: uppercase }
 .eyebrow svg { width: 28px; height: 16px; stroke: none }
 h1 {
   font-size: 5.35cqw;
@@ -142,16 +193,36 @@ h1 {
   line-height: 1.04;
   text-shadow: 0 .075em #180d35;
 }
-h1 span { color: var(--lime) }
+h1 span { color: var(--highlight) }
 .intro p { color: #dfd7f6; font-size: max(14px, 1.63cqw); font-weight: 450 }
 .intro strong { color: white; font-weight: 700 }
+
+/* Christmas keeps the decorations inside the masthead. */
+.christmas .banner {
+  background: linear-gradient(110deg, #681129, #9f1232 55%, #c81f39 85%, #a51030);
+}
+.christmas .banner::before {
+  background:
+    radial-gradient(circle, #fffefa 1.6px, transparent 2px) 0 0 / 91px 83px,
+    radial-gradient(circle, #fff7daaa 1px, transparent 1.6px) 16px 21px / 47px 59px;
+  mask-image: linear-gradient(110deg, #0006, #0001 20%, #0001 48%, #000b 74%);
+}
+.christmas .stripes {
+  width: 39%;
+  inset: 0 0 0 auto;
+  transform: none;
+  background: url(assets/ornaments.svg) top right / contain no-repeat;
+}
+.christmas .stripes::after { display: none }
+.christmas h1 { text-shadow: 0 .075em #480a1d }
+.christmas .intro p { color: #ffe8d9 }
 
 /* Ranking controls */
 .tools { margin: 26px 0 20px; gap: 12px }
 .search { width: min(356px, 45%); gap: 12px; margin-right: auto; color: var(--subtle); padding-right: 12px }
 .search input { flex: 1; min-width: 0; color: var(--text); font-weight: 400; outline: none; font-size: 16px }
 .search input::placeholder { color: var(--subtle); opacity: 1 }
-kbd { border: 1px solid #383849; border-radius: 5px; background: #22222e; width: 22px; text-align: center; font: 500 14px/21px Outfit, sans-serif }
+kbd { border: 1px solid var(--border); border-radius: 5px; background: var(--surface); width: 22px; text-align: center; font: 500 14px/21px Outfit, sans-serif }
 input:not(:placeholder-shown) + kbd { display: none }
 .order { position: relative; gap: 10px }
 .order svg:first-child { width: 17px; color: var(--secondary) }
@@ -160,7 +231,7 @@ input:not(:placeholder-shown) + kbd { display: none }
 .view { gap: 2px; padding: 4px }
 .view button { justify-content: center; width: 39px; height: 100%; color: var(--subtle); border-radius: 8px }
 .view button:hover { color: var(--text) }
-.view button[aria-pressed=true] { color: var(--lime); background: #31313c }
+.view button[aria-pressed=true] { color: var(--accent); background: var(--selected) }
 #grid[aria-pressed=true] svg { fill: currentColor; stroke-width: 1 }
 
 /* Level cards */
@@ -169,11 +240,12 @@ input:not(:placeholder-shown) + kbd { display: none }
   --inset: 19px;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid #2b2b39;
+  border: 1px solid var(--border);
   border-radius: 17px;
   transition: border-color .18s, transform .18s;
 }
-.card:focus-within { border-color: var(--lime) }
+.light .card { box-shadow: 0 3px 8px #20163807, 0 1px 2px #20163805 }
+.card:focus-within { border-color: var(--accent) }
 .watch { display: block }
 .watch:focus-visible { outline-offset: -3px }
 .preview { position: relative; aspect-ratio: 2.03; overflow: hidden; background: #262434 }
@@ -229,13 +301,13 @@ h2 { font-size: clamp(20px, 2.05cqw, 24px); font-weight: 680; letter-spacing: -.
 .id, .file { min-height: 34px; line-height: 1.2; gap: 6px }
 .id span:first-child { color: var(--subtle); font-size: .9em; font-weight: 600 }
 .id svg { width: 16px; height: 16px; margin-left: 2px; color: var(--subtle) }
-.id:hover, .file:hover, .id:hover svg, footer a:hover { color: var(--lime) }
-.file { color: #e0d7ff }
+.id:hover, .file:hover, .id:hover svg, footer a:hover { color: var(--accent) }
+.file { color: var(--download) }
 .file svg { width: 17px; height: 17px }
-.tps { gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--lime) }
+.tps { gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--accent) }
 .tps svg { width: 18px; height: 18px; stroke-width: 2 }
 @media (hover: hover) {
-  .card:hover { border-color: #565569; transform: translateY(-2px) }
+  .card:hover { border-color: var(--subtle); transform: translateY(-2px) }
   .watch:hover .play span { max-width: 100px; margin: 0 4px 0 6px }
 }
 #levels.compact { grid-template-columns: 1fr; gap: 12px }
@@ -246,7 +318,7 @@ h2 { font-size: clamp(20px, 2.05cqw, 24px); font-weight: 680; letter-spacing: -.
 .compact .details { position: absolute; bottom: calc(50% - 35px); left: calc(var(--thumb) + 20px); right: 24px; margin: 0 }
 .compact .rank { left: 9px; top: 9px; font-size: 16px; height: 28px; min-width: 40px; padding: 0 6px }
 .compact .play { bottom: 7px; right: 7px; transform-origin: bottom right; transform: scale(.8) }
-footer { color: var(--subtle); border-top: 1px solid #282834; margin-top: 44px; padding: 24px 0 32px; font-size: 14px }
+footer { color: var(--subtle); border-top: 1px solid var(--border); margin-top: 44px; padding: 24px 0 32px; font-size: 14px }
 footer a { color: var(--secondary) }
 footer svg { width: 16px }
 #empty { padding: 80px 0; text-align: center }
@@ -260,8 +332,8 @@ footer svg { width: 16px }
   border-radius: 12px;
   padding: 12px 20px;
   width: max-content;
-  background: var(--lime);
-  color: #191728;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
@@ -285,8 +357,13 @@ footer svg { width: 16px }
   h2 { font-size: 22px }
 }
 @media (max-width: 740px) {
+  .actions { gap: 7px }
+  #motion { margin-right: 3px; gap: 8px }
+  #share-list, #christmas { padding: 0; width: 40px }
+  .actions .control span { display: none }
   .banner { height: 25cqw; padding: 0 4cqw }
   .stripes { right: -12% }
+  .christmas .stripes { width: 35% }
   h1 { font-size: 5.95cqw; margin: .25em 0 }
   .intro p { font-size: 15px }
   .tools { gap: 8px }
@@ -304,14 +381,12 @@ footer svg { width: 16px }
 @media (max-width: 600px) {
   header { height: 66px }
   .brand { gap: 7px }
-  .brand img { width: 30px }
+  .brand svg { width: 30px }
   .brand span { font-size: 26px }
-  .actions { gap: 15px }
-  #motion { font-size: 14px; gap: 8px }
-  #share-list { width: 38px; height: 38px; justify-content: center }
-  #share-list span { display: none }
+  #motion { font-size: 14px }
   .banner { height: 46cqw; padding: 0 5cqw }
   .stripes { right: -23%; width: 48% }
+  .christmas .stripes { width: 87%; right: -53% }
   .eyebrow { gap: 6px; font-size: clamp(9px, 2.8cqw, 12px) }
   .eyebrow svg { width: 5cqw }
   h1 { font-size: 9.15cqw; line-height: .99; margin: .27em 0 .32em }
@@ -340,15 +415,22 @@ footer svg { width: 16px }
   .order { justify-content: center; padding: 0; width: 44px }
   .order span, .order svg:last-of-type { display: none }
   .order svg:first-child { width: 20px; color: var(--text) }
-  .order:has(option:not(:first-child):checked) svg:first-child { color: var(--lime) }
+  .order:has(option:not(:first-child):checked) svg:first-child { color: var(--accent) }
+}
+@media (max-width: 385px) {
+  #motion { gap: 4px }
+  #motion span:first-child { display: none }
+  #motion svg { display: block; width: 16px }
 }
 @media (max-width: 355px) {
   .tools { gap: 6px }
   .search { padding-inline: 9px }
   .search svg { width: 16px }
   .intro p { font-size: 11px }
-  .actions { gap: 10px }
-  #motion { font-size: 13px }
+  .actions { gap: 4px }
+  .brand { gap: 4px }
+  .brand svg { width: 24px }
+  .brand span { font-size: 23px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important }

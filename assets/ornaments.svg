@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 220" fill="none">
+  <defs>
+    <linearGradient id="gold" x2="1" y2=".6">
+      <stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ffce61"/><stop offset="1" stop-color="#ea8c25"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".7" y2="1">
+      <stop stop-color="#36c8a4"/><stop offset=".5" stop-color="#008463"/><stop offset="1" stop-color="#004d43"/>
+    </linearGradient>
+    <pattern id="candy" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path fill="#fff3d8" d="M0 0H30V30H0Z"/>
+      <path fill="#eb2442" d="M0 0H14V30H0ZM19 0H22V30H19Z"/>
+    </pattern>
+    <radialGradient id="shine" cx=".35" cy=".25" r=".8">
+      <stop stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6c0b21" stop-opacity=".29"/>
+    </radialGradient>
+    <g id="cap">
+      <circle cy="-12" r="5" stroke="#ffe193" stroke-width="2.5"/>
+      <rect x="-11" y="-10" width="22" height="13" rx="3" fill="url(#gold)"/>
+      <path d="M-6-7v8M-1-7v8M4-7v8" stroke="#ab622a" stroke-width="2" opacity=".5"/>
+    </g>
+    <path id="arm" d="M0 0V-38M-10-29 0-19 10-29M-6-35 0-29 6-35" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="flake" stroke="#fff4cc" stroke-width="3.7">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      <path d="M-12 0-6-10H6L12 0 6 10H-6Z"/>
+    </g>
+    <path id="star" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12" fill="#ffebae"/>
+  </defs>
+  <path d="M111 0V37M247 0V60M367 0V20" stroke="#ffe6a3" stroke-width="2"/>
+  <g transform="translate(111 96)">
+    <use href="#cap" y="-45"/>
+    <circle r="46" fill="url(#candy)"/>
+    <circle r="46" fill="url(#shine)" stroke="#ffe9ba" stroke-width="2"/>
+    <path d="M-35-9Q-31-26-14-33" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <g transform="translate(247 135)">
+    <use href="#cap" y="-59"/>
+    <circle r="60" fill="url(#pine)" stroke="#ffdf91" stroke-width="3"/>
+    <circle r="50" stroke="#ffeaab" stroke-width="3" stroke-dasharray=".1 8.63" stroke-linecap="round"/>
+    <use href="#flake" transform="rotate(14)"/>
+  </g>
+  <g transform="translate(367 71)">
+    <use href="#cap" y="-34"/>
+    <circle r="35" fill="url(#gold)" stroke="#ffebaf" stroke-width="2"/>
+    <path d="M-34-4-23 6-12-4 0 6 12-4 23 6 34-4" stroke="#c44228" stroke-width="5"/>
+    <path d="M-30-12H30M-30 14H30" stroke="#fff5ce" stroke-width="3"/>
+  </g>
+  <use href="#star" x="30" y="52"/>
+  <use href="#star" x="65" y="174"/>
+  <use href="#star" x="192" y="44"/>
+  <use href="#star" x="329" y="173"/>
+  <use href="#star" x="416" y="118"/>
+  <use href="#flake" transform="translate(397 178) rotate(12) scale(.43)" opacity=".8"/>
+  <use href="#flake" transform="translate(152 178) rotate(-10) scale(.34)" opacity=".8"/>
+</svg>
